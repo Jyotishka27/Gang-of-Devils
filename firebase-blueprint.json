@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information and roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "displayName": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Represents a turf booking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "sport": { "type": "string", "enum": ["football", "cricket"] },
+        "type": { "type": "string", "enum": ["half", "full"] },
+        "part": { "type": "string", "enum": ["A", "B", "Full"] },
+        "date": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "advance_paid", "fully_paid"] },
+        "advanceAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "sport", "type", "part", "date", "startTime", "endTime", "status", "paymentStatus"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User reviews for the turf.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "rating", "comment"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Turf booking documents."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "User review documents."
+    }
+  }
+}
